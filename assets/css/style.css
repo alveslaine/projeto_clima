@@ -27,6 +27,41 @@ body {
   justify-content: center;
   padding: 24px 16px;
   color: var(--color-text);
+  transition: background 0.6s ease;
+}
+
+/* ===== Tema conforme o horário da consulta =====
+   Alternado via JS (api.js) adicionando a classe
+   "day-mode" ou "night-mode" ao <body>. */
+body.day-mode {
+  background: linear-gradient(135deg, #4cc9f0, #4361ee);
+}
+
+body.night-mode {
+  background: linear-gradient(135deg, #0f172a, #1e1b4b);
+}
+
+body.night-mode .card {
+  background: #161a2b;
+  color: #e5e7eb;
+}
+
+body.night-mode .subtitle,
+body.night-mode .location-detail,
+body.night-mode .description,
+body.night-mode .detail-label,
+body.night-mode .query-datetime {
+  color: #9ca3af;
+}
+
+body.night-mode #city-input {
+  background: #1f2438;
+  border-color: #343a52;
+  color: #e5e7eb;
+}
+
+body.night-mode .details-grid {
+  border-top-color: #2b3149;
 }
 
 /* ===== Layout geral ===== */
@@ -150,9 +185,22 @@ body {
 }
 
 .result__icon {
+  display: block;
   font-size: 3.5rem;
   line-height: 1;
   margin-bottom: 8px;
+  color: var(--color-primary);
+}
+
+body.night-mode .result__icon {
+  color: #8b9dff;
+}
+
+.query-datetime {
+  color: var(--color-text-light);
+  font-size: 0.78rem;
+  margin-bottom: 20px;
+  text-transform: capitalize;
 }
 
 #city-name {
@@ -181,7 +229,7 @@ body {
 
 .description {
   color: var(--color-text-light);
-  margin: 8px 0 20px;
+  margin: 8px 0 4px;
   font-size: 1rem;
 }
 

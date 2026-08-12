@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Previsão do Tempo | Projeto Clima</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <main class="app">
+    <div class="card">
+
+      <header class="card__header">
+        <h1>🌤️ Previsão do Tempo</h1>
+        <p class="subtitle">Consulte o clima atual de qualquer cidade</p>
+      </header>
+
+      <form id="weather-form" class="search-form" autocomplete="off">
+        <input
+          type="text"
+          id="city-input"
+          name="city"
+          placeholder="Digite o nome da cidade (ex: São Paulo)"
+          required
+        />
+        <button type="submit" id="search-btn">Buscar</button>
+      </form>
+
+      <!-- Estado de carregamento -->
+      <div id="loading" class="state hidden">
+        <div class="spinner"></div>
+        <p>Buscando dados do clima...</p>
+      </div>
+
+      <!-- Estado de erro -->
+      <div id="error" class="state error hidden">
+        <p id="error-message">Não foi possível encontrar essa cidade.</p>
+      </div>
+
+      <!-- Resultado -->
+      <section id="result" class="result hidden">
+        <div class="result__icon" id="weather-icon">☀️</div>
+        <h2 id="city-name">--</h2>
+        <p id="location-detail" class="location-detail">--</p>
+
+        <div class="temperature">
+          <span id="temperature">--</span>
+          <span class="unit">°C</span>
+        </div>
+
+        <p id="weather-description" class="description">--</p>
+
+        <div class="details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Sensação</span>
+            <span id="feels-like" class="detail-value">--</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Vento</span>
+            <span id="wind-speed" class="detail-value">--</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Atualizado</span>
+            <span id="updated-at" class="detail-value">--</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <p>Dados fornecidos por <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></p>
+    </footer>
+  </main>
+
+  <script src="assets/js/api.js"></script>
+</body>
+</html>

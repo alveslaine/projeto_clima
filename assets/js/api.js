@@ -17,24 +17,25 @@ const GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 
 // ===== Referências dos elementos do DOM =====
-const form = document.getElementById("weather-form");
-const cityInput = document.getElementById("city-input");
-const searchBtn = document.getElementById("search-btn");
+const dom = typeof document === "undefined" ? null : document;
+const form = dom?.getElementById("weather-form");
+const cityInput = dom?.getElementById("city-input");
+const searchBtn = dom?.getElementById("search-btn");
 
-const loadingEl = document.getElementById("loading");
-const errorEl = document.getElementById("error");
-const errorMessageEl = document.getElementById("error-message");
-const resultEl = document.getElementById("result");
+const loadingEl = dom?.getElementById("loading");
+const errorEl = dom?.getElementById("error");
+const errorMessageEl = dom?.getElementById("error-message");
+const resultEl = dom?.getElementById("result");
 
-const weatherIconEl = document.getElementById("weather-icon");
-const cityNameEl = document.getElementById("city-name");
-const locationDetailEl = document.getElementById("location-detail");
-const temperatureEl = document.getElementById("temperature");
-const weatherDescriptionEl = document.getElementById("weather-description");
-const queryDatetimeEl = document.getElementById("query-datetime");
-const feelsLikeEl = document.getElementById("feels-like");
-const windSpeedEl = document.getElementById("wind-speed");
-const humidityEl = document.getElementById("humidity");
+const weatherIconEl = dom?.getElementById("weather-icon");
+const cityNameEl = dom?.getElementById("city-name");
+const locationDetailEl = dom?.getElementById("location-detail");
+const temperatureEl = dom?.getElementById("temperature");
+const weatherDescriptionEl = dom?.getElementById("weather-description");
+const queryDatetimeEl = dom?.getElementById("query-datetime");
+const feelsLikeEl = dom?.getElementById("feels-like");
+const windSpeedEl = dom?.getElementById("wind-speed");
+const humidityEl = dom?.getElementById("humidity");
 
 /**
  * Mapa dos "weather codes" (WMO), retornados pela Open-Meteo, para:
@@ -189,7 +190,11 @@ async function fetchCurrentWeather(latitude, longitude) {
  * em seguida busca o clima atual daquela localização.
  */
 async function getWeatherByCity(cityName) {
-  const location = await geocodeCity(cityName);
+  if (typeof cityName !== "string" || !cityName.trim()) {
+    throw new Error("Digite o nome de uma cidade.");
+  }
+
+  const location = await geocodeCity(cityName.trim());
   const current = await fetchCurrentWeather(location.latitude, location.longitude);
   return { location, current };
 }
@@ -251,6 +256,7 @@ function showResult({ location, current }) {
 
 // ===== Evento principal do formulário =====
 
+if (form) {
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -270,3 +276,10 @@ form.addEventListener("submit", async (event) => {
     showError(error.message || "Ocorreu um erro inesperado ao buscar o clima. Tente novamente.");
   }
 });
+}
+
+module.exports = {
+  geocodeCity,
+  fetchCurrentWeather,
+  getWeatherByCity,
+};

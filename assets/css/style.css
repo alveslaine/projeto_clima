@@ -233,12 +233,87 @@ body.night-mode .result__icon {
   font-size: 1rem;
 }
 
+.cache-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  color: var(--color-primary-dark);
+  background: #eef1ff;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin: -8px 0 16px;
+}
+
+body.night-mode .cache-badge {
+  background: #23284a;
+  color: #b7c0ff;
+}
+
 .details-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   border-top: 1px solid #eee;
   padding-top: 16px;
+}
+
+.forecast-title {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-text-light);
+  text-align: left;
+  margin: 18px 0 10px;
+}
+
+.forecast {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.forecast-day {
+  flex: 0 0 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  background: #f6f7fb;
+}
+
+body.night-mode .forecast-day {
+  background: #1f2438;
+}
+
+.forecast-day__label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--color-text-light);
+}
+
+.forecast-day i {
+  font-size: 1.3rem;
+  color: var(--color-primary);
+}
+
+body.night-mode .forecast-day i {
+  color: #8b9dff;
+}
+
+.forecast-day__temps {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+.forecast-day__temps strong {
+  color: var(--color-text);
+}
+
+body.night-mode .forecast-day__temps strong {
+  color: #e5e7eb;
 }
 
 .detail-item {
@@ -287,5 +362,379 @@ body.night-mode .result__icon {
 
   .temperature {
     font-size: 2.5rem;
+}
+#result {
+  width: min(100%, 760px);
+  margin-right: auto;
+  margin-left: auto;
+  padding: 2rem 2.5rem;
+}
+
+/* ===== Previsão dos próximos 5 dias ===== */
+
+.forecast {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e7edf3;
+}
+
+.section-heading {
+  margin-bottom: 0.85rem;
+  text-align: left;
+}
+
+.section-heading span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #789;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-heading h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 1.15rem;
+}
+
+/* Lista dos dias */
+
+.forecast__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Card individual */
+
+.forecast__card {
+  display: grid;
+  grid-template-columns: 105px 48px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+
+  min-height: 68px;
+  padding: 0.7rem 0.85rem;
+
+  background: #f7f9fb;
+  border-radius: 0.65rem;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.forecast__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Dia e data */
+
+.forecast__day {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.forecast__day strong {
+  color: #33475b;
+  font-size: 0.82rem;
+  text-transform: capitalize;
+}
+
+.forecast__day span {
+  color: #9aa6b2;
+  font-size: 0.65rem;
+}
+
+/* Ícone */
+
+.forecast__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forecast__icon i {
+  color: #4a90e2;
+  font-size: 2rem;
+}
+
+/* Descrição */
+
+.forecast__description {
+  color: #778899;
+  font-size: 0.7rem;
+  text-align: left;
+}
+
+/* Temperaturas */
+
+.forecast__temperatures {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 48px;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.forecast__temperatures span:first-child {
+  color: #e66a5a;
+}
+
+.forecast__temperatures span:last-child {
+  color: #4a90e2;
+}
+
+/* ===== Tema noturno ===== */
+
+body.night-mode .forecast {
+  border-top-color: #2b3149;
+}
+
+body.night-mode .forecast__card {
+  background: #1f2438;
+}
+
+body.night-mode .forecast__day strong {
+  color: #e5e7eb;
+}
+
+body.night-mode .forecast__day span,
+body.night-mode .forecast__description {
+  color: #9ca3af;
+}
+
+body.night-mode .forecast__icon i {
+  color: #8b9dff;
+}
+
+body.night-mode .forecast__temperatures span:first-child {
+  color: #ff8a7a;
+}
+
+body.night-mode .forecast__temperatures span:last-child {
+  color: #8b9dff;
+}
+
+
+/* ===== Responsividade ===== */
+
+@media (max-width: 560px) {
+
+  .forecast__card {
+    grid-template-columns: 90px 42px 1fr auto;
+    gap: 0.5rem;
+    padding: 0.7rem;
+  }
+
+  .forecast__icon i {
+    font-size: 1.7rem;
+  }
+
+  .forecast__day strong {
+    font-size: 0.75rem;
+  }
+
+  .forecast__day span {
+    font-size: 0.6rem;
+  }
+
+  .forecast__description {
+    font-size: 0.65rem;
+  }
+
+  .forecast__temperatures {
+    font-size: 0.7rem;
+  }
+}}
+/* ===== PREVISÃO 5 DIAS ===== */
+
+.forecast {
+  display: block !important;
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e7edf3;
+  overflow: visible !important;
+}
+
+.forecast-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.forecast-header span {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.forecast-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Lista */
+
+.forecast__list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+/* Card */
+
+.forecast__card {
+  display: grid !important;
+  grid-template-columns: 1fr 50px 65px;
+
+  align-items: center;
+
+  width: 100%;
+  min-height: 70px;
+
+  padding: 10px 12px;
+
+  background: #f7f9fb;
+  border: 1px solid #edf0f4;
+  border-radius: 10px;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+
+  list-style: none !important;
+}
+
+/* Informações */
+
+.forecast__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.forecast__info strong {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #33475b;
+  text-transform: capitalize;
+}
+
+.forecast__info span {
+  margin-top: 2px;
+  font-size: 0.68rem;
+  color: #9aa6b2;
+}
+
+.forecast__info small {
+  margin-top: 4px;
+  font-size: 0.68rem;
+  color: #778899;
+}
+
+/* Ícone */
+
+.forecast__icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.forecast__icon i {
+  font-size: 1.8rem;
+  color: #4a90e2;
+}
+
+/* Temperaturas */
+
+.forecast__temperatures {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.forecast__temperatures .max {
+  color: #e66a5a;
+}
+
+.forecast__temperatures .min {
+  color: #4a90e2;
+}
+
+
+/* ===== MODO NOTURNO ===== */
+
+body.night-mode .forecast {
+  border-top-color: #2b3149;
+}
+
+body.night-mode .forecast__card {
+  background: #1f2438;
+  border-color: #2b3149;
+}
+
+body.night-mode .forecast__info strong {
+  color: #e5e7eb;
+}
+
+body.night-mode .forecast__info span,
+body.night-mode .forecast__info small {
+  color: #9ca3af;
+}
+
+body.night-mode .forecast__icon i {
+  color: #8b9dff;
+}
+
+
+/* ===== CELULAR ===== */
+
+@media (max-width: 420px) {
+
+  .forecast__card {
+    grid-template-columns: 1fr 44px 58px;
+    min-height: 68px;
+    padding: 9px 10px;
+  }
+
+  .forecast__info strong {
+    font-size: 0.76rem;
+  }
+
+  .forecast__info span {
+    font-size: 0.64rem;
+  }
+
+  .forecast__info small {
+    font-size: 0.63rem;
+  }
+
+  .forecast__icon i {
+    font-size: 1.6rem;
+  }
+
+  .forecast__temperatures {
+    font-size: 0.68rem;
   }
 }

@@ -6,6 +6,7 @@
   <title>Previsão do Tempo | Projeto Clima</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/weather-icons/2.0.10/css/weather-icons.min.css" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/ajustes-previsao.css">
 </head>
 <body>
 
@@ -52,6 +53,7 @@
 
         <p id="weather-description" class="description">--</p>
         <p id="query-datetime" class="query-datetime">--</p>
+        <p id="cache-badge" class="cache-badge hidden"></p>
 
         <div class="details-grid">
           <div class="detail-item">
@@ -67,6 +69,9 @@
             <span id="humidity" class="detail-value">--</span>
           </div>
         </div>
+
+        <h3 class="forecast-title"></h3>
+        <div id="forecast" class="forecast"></div>
       </section>
 
     </div>
@@ -77,5 +82,7 @@
   </main>
 
   <script src="assets/js/api.js"></script>
+  <!-- api.js: geocodificação, previsão atual + 5 dias, cache local e temas dia/noite -->
+
 </body>
 </html>

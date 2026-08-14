@@ -48,6 +48,36 @@ Os comentários JSDoc de `api.js` descrevem parâmetros, retornos, exceções e 
 
 Depois de uma consulta bem-sucedida, o horario exibido parte de `current.time` retornado pela API e avanca a cada minuto. Ao pesquisar outra cidade, o temporizador anterior e cancelado antes de iniciar o novo horario.
 
+## Funcionalidades adicionais
+
+### Cache meteorologico
+
+Cada busca bem-sucedida e armazenada no `localStorage` por 10 minutos. Uma nova busca pela mesma cidade, sem diferenca entre maiusculas, minusculas ou espacos, reutiliza esses dados e evita novas chamadas a API.
+
+### Previsao de cinco dias
+
+A consulta solicita `temperature_2m_min` e `temperature_2m_max` para os proximos cinco dias. A interface cria uma lista com as temperaturas minimas e maximas diarias.
+
+### Comparacao entre cidades
+
+No campo de busca, informe cidades separadas por virgula, por exemplo:
+
+```text
+Sao Paulo, Rio de Janeiro, Recife
+```
+
+Os resultados sao consultados em paralelo e apresentados em cartoes. Se uma das cidades falhar, as demais continuam sendo exibidas.
+
+Para organizar os cartoes visualmente, inclua no CSS do projeto:
+
+```css
+.comparison__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+```
+
 ## Melhorias futuras
 
 - Separar as consultas à API da manipulação do DOM.
